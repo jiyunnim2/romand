@@ -1,0 +1,10 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="arrow_right_alt">
+<mask id="mask0_0_11" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="20" height="20">
+<rect id="Bounding box" width="20" height="20" fill="#D9D9D9"/>
+</mask>
+<g mask="url(#mask0_0_11)">
+<path id="arrow_right_alt_2" d="M15.7926 10.8765L15.5395 11.1297L14.5325 6.35752L4.40141 15.9997L4.00857 15.6069L13.6486 5.47363L8.87645 4.46665L9.12959 4.21351L15.7926 4.21351L15.7926 10.8765Z" fill="#FF6FA0" stroke-width="0.5" stroke="#FF6FA0"/>
+</g>
+</g>
+</svg>
