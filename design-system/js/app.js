@@ -63,7 +63,7 @@ const PAGES = {
   graphics() {
     const sizes = [['xs', 'XS', 12, '글자 13 · 14와 함께', '4'], ['s', 'S', 16, '글자 15 · 16과 함께 (탭 · 페이지 · 링크)', '4'], ['m', 'M', 48, '타이틀 괄호', '16'], ['l', 'L', 80, '배너 화살표 · 로그인 인사', '40'], ['xl', 'XL', 104, '큰 배너', '40'], ['xxl', 'XXL', 152, '메인 키비주얼', '80']];
     return head('Foundations', 'Graphics', "롬앤 로고 '&'의 열린 곡선에서 가져온 괄호입니다. 선택 · 현재 위치 · 링크를 괄호로 감싸는 것이 롬앤 화면의 시그니처입니다.")
-      + sec('Bracket', '높이는 4의 배수 · 폭 = 높이 × 0.39', `<div class="samples" style="align-items:flex-end">${sizes.map(([k, n, h]) => `<div class="sample" style="align-items:center"><span style="display:flex;gap:8px;color:var(--color-text-primary)">${B(k, 'l')}${B(k, 'r')}</span><span class="sample__name">${n} · ${h}</span></div>`).join('')}</div>`)
+      + sec('Bracket', '높이는 4의 배수 · 폭 = 높이 × 0.4', `<div class="samples" style="align-items:flex-end">${sizes.map(([k, n, h]) => `<div class="sample" style="align-items:center"><span style="display:flex;gap:8px;color:var(--color-text-primary)">${B(k, 'l')}${B(k, 'r')}</span><span class="sample__name">${n} · ${h}</span></div>`).join('')}</div>`)
       + sec('Usage', '', table(['크기', '높이', '쓰는 곳', '괄호–내용 간격'], sizes.map(([, n, h, u, g]) => [n, `${h}px`, u, g])))
       + sec('In use', '', `<div class="samples"><div class="sample">${C.tab({ state: 'selected' })}<span class="sample__desc">선택된 탭</span></div><div class="sample">${C.page({ state: 'current' })}<span class="sample__desc">현재 페이지</span></div><div class="sample">${C.link({})}<span class="sample__desc">링크</span></div></div>`);
   },

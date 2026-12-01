@@ -8,7 +8,7 @@ function I(name, size = 24, style = 'open', attrs = '') {
   return `<i class="ic" ${attrs} style="--s:${size}px;--src:url(../assets/icons/${name}/${f}-${size}.svg)"></i>`;
 }
 const BR_H = { xs: 12, s: 16, m: 48, l: 80, xl: 104, xxl: 152 };
-const BR_IN = { 'xs-l': '-2.08% -15.45% -2.08% -5.31%', 'xs-r': '-2.08% -5.22% -2.08% -15.53%', 's-l': '-1.56% -11.74% -1.56% -3.99%', 's-r': '-1.56% -4.06% -1.56% -11.67%' };
+const BR_IN = {};
 function B(size = 's', side = 'l', attrs = '') {
   const k = `${size}-${side}`;
   return `<i class="br" ${attrs} style="--h:${BR_H[size]}px;--src:url(../assets/brackets/${k}.svg)${BR_IN[k] ? `;--in:${BR_IN[k]}` : ''}"></i>`;
