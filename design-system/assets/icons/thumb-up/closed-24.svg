@@ -1,0 +1,6 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="icon/thumb-up">
+<path id="cuff" d="M3 10.5H7.25V20.25H3V10.5Z" stroke-width="1.5" stroke-miterlimit="10" stroke="#111111"/>
+<path id="hand" d="M7.25 10.5L10.5 3.75L12.5 4.75L12 9.5H20.25L18.5 20.25H7.25" stroke-width="1.5" stroke-miterlimit="10" stroke="#111111"/>
+</g>
+</svg>

@@ -1,0 +1,119 @@
+/* rom&nd Design Tokens — generated from Figma Variables (UI : rom&nd design system)
+   Primitives → Semantic. Components use Semantic tokens only. */
+:root {
+  /* Primitives */
+  --gray-0: #ffffff;
+  --gray-100: #f2f2f2;
+  --gray-200: #d9d9d9;
+  --gray-500: #999999;
+  --gray-600: #777777;
+  --gray-800: #333333;
+  --gray-900: #111111;
+  --pink-500: #ff6fa0;
+  --red-500: #e5484d;
+  --alpha-black-20: rgba(0, 0, 0, 0.2);
+  --alpha-black-30: rgba(0, 0, 0, 0.3);
+  --alpha-black-40: rgba(0, 0, 0, 0.4);
+
+  /* Color · text */
+  --color-text-primary: var(--gray-900);
+  --color-text-secondary: var(--gray-800);
+  --color-text-tertiary: var(--gray-600);
+  --color-text-disabled: var(--gray-500);
+  --color-text-inverse: var(--gray-0);
+  --color-text-brand: var(--pink-500);
+  --color-text-error: var(--red-500);
+  /* Color · background */
+  --color-bg-default: var(--gray-0);
+  --color-bg-muted: var(--gray-100);
+  --color-bg-inverse: var(--gray-900);
+  --color-bg-brand: var(--pink-500);
+  --color-bg-strong: var(--gray-600);
+  --color-bg-dim: var(--alpha-black-40);
+  --color-bg-scrim-soft: var(--alpha-black-20);
+  --color-bg-scrim-strong: var(--alpha-black-30);
+  /* Color · border */
+  --color-border-subtle: var(--gray-200);
+  --color-border-default: var(--gray-500);
+  --color-border-medium: var(--gray-600);
+  --color-border-strong: var(--gray-900);
+  --color-border-brand: var(--pink-500);
+  --color-border-error: var(--red-500);
+  /* Color · icon */
+  --color-icon-default: var(--gray-900);
+  --color-icon-secondary: var(--gray-600);
+  --color-icon-disabled: var(--gray-500);
+  --color-icon-inverse: var(--gray-0);
+  --color-icon-brand: var(--pink-500);
+
+  /* Typography */
+  --font-primary: "Wanted Sans Variable", "Wanted Sans", "Pretendard", -apple-system, sans-serif;
+  --font-accent: Arial, "Helvetica Neue", sans-serif;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* Spacing */
+  --space-0: 0px;
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-40: 40px;
+  --space-48: 48px;
+  --space-64: 64px;
+  --space-80: 80px;
+  --section-sm: 100px;
+  --section-md: 240px;
+  --section-lg: 280px;
+
+  /* Radius */
+  --radius-none: 0px;
+  --radius-xs: 1px;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-full: 999px;
+
+  /* Layout */
+  --breakpoint-tablet: 600px;
+  --breakpoint-desktop: 1280px;
+  --layout-design-width: 1920px;
+  --layout-design-width-tablet: 600px;
+  --layout-design-width-phone: 390px;
+  --margin-desktop: 80px;
+  --margin-commerce: 250px;
+  --margin-tablet: 40px;
+  --margin-phone: 20px;
+  --container-wide: 1760px;
+  --container-commerce: 1420px;
+  --container-form: 440px;
+  --gutter-desktop: 40px;
+  --gutter-commerce: 20px;
+
+  /* Opacity */
+  --opacity-disabled: 0.5;
+  --opacity-hover: 0.5;
+}
+
+/* Text styles (Figma text styles → classes) */
+.t-heading-xl { font: var(--weight-medium) 40px/1.2 var(--font-primary); }
+.t-heading-lg { font: var(--weight-semibold) 32px/1.2 var(--font-primary); }
+.t-heading-md { font: var(--weight-regular) 24px/1.2 var(--font-primary); }
+.t-heading-sm { font: var(--weight-regular) 20px/1.4 var(--font-primary); }
+.t-heading-xs { font: var(--weight-regular) 18px/1.2 var(--font-primary); }
+.t-title-lg { font: var(--weight-semibold) 18px/1.4 var(--font-primary); }
+.t-title-md { font: var(--weight-semibold) 16px/1.3 var(--font-primary); }
+.t-title-sm { font: var(--weight-semibold) 14px/1.3 var(--font-primary); }
+.t-body-lg { font: var(--weight-regular) 16px/1.4 var(--font-primary); }
+.t-body-md { font: var(--weight-regular) 15px/1.4 var(--font-primary); }
+.t-body-sm { font: var(--weight-regular) 14px/1.4 var(--font-primary); }
+.t-label-lg { font: var(--weight-medium) 16px/1.2 var(--font-primary); }
+.t-label-md { font: var(--weight-medium) 15px/1.2 var(--font-primary); }
+.t-label-sm { font: var(--weight-regular) 13px/1.2 var(--font-primary); }
+.t-display-lg { font: var(--weight-bold) 64px/1.1 var(--font-accent); }
+.t-display-sm { font: var(--weight-bold) 36px/1.1 var(--font-accent); }
+.t-display-sm-regular { font: var(--weight-regular) 36px/1.1 var(--font-accent); }

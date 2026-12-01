@@ -1,0 +1,6 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="icon/star">
+<path id="fill" d="M10 2.91667L11.9103 7.99567L17.3311 8.243L13.0909 11.6293L14.5308 16.8612L10 13.875L5.46917 16.8612L6.90908 11.6293L2.66891 8.243L8.08966 7.99567L10 2.91667Z" fill="#111111"/>
+<path id="star" d="M10 2.91667L11.91 7.99583L17.3308 8.24333L13.0908 11.6292L14.5308 16.8608L10 13.875L5.46917 16.8608L6.90917 11.6292L2.66917 8.24333L8.09 7.99583L10 2.91667Z" stroke-width="1.5" stroke-miterlimit="10" stroke="#111111"/>
+</g>
+</svg>
