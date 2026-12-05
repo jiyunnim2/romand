@@ -17,12 +17,6 @@ const copy = v => `<button class="copy" data-copy="${esc(v)}" title="복사">${e
 
 /* ---------- Pages ---------- */
 const PAGES = {
-  overview() {
-    return head('rom&nd Design System', 'Overview', ['롬앤 웹사이트 리디자인을 위한 디자인 시스템입니다.', 'Figma의 변수 · 스타일 · 컴포넌트를 그대로 코드로 옮겨, 이 사이트의 모든 화면이 같은 토큰으로 그려집니다.'])
-      + sec('Foundations', '디자인의 기본 단위', `<div class="cards">${FOUNDATIONS.map(([id, n]) => `<a class="card" href="#/foundations/${id}"><h3>${n}</h3><p>${({ color: '무채색 위 브랜드 핑크 한 가지', typography: 'Wanted Sans · Arial 17 스타일', 'spacing-radius': '4의 배수 간격 · 모서리 5단계', breakpoint: '1920 데스크톱 기준 화면 폭', iconography: '열린 라인 아이콘 17종', graphics: '로고 & 에서 온 괄호', 'design-token': '변수 81개 · CSS 변수' })[id]}</p></a>`).join('')}</div>`)
-      + sec('Components', `${COMPONENTS.length}개 컴포넌트 — 실제로 눌러 볼 수 있어요`, `<div class="cards">${COMPONENTS.map(c => `<a class="card" href="#/components/${c.id}"><h3>${c.name}</h3><p>${c.intro[0]}</p></a>`).join('')}</div>`)
-      + sec('Principles', '', `<div class="guide"><div class="guide__box do"><h4>Flat</h4><ul><li>그림자 없이 면과 0.75 라인으로만 구분</li><li>선은 라인 0.75 또는 사각형 1만 사용</li></ul></div><div class="guide__box do"><h4>Bracket</h4><ul><li>선택 · 현재 · 링크를 롬앤 괄호 ( )로 표시</li><li>글자 크기에 맞춰 괄호 · 아이콘 크기 결정</li></ul></div></div>`);
-  },
   color() {
     const sw = COLORS.primitives.map(([n, h]) => `<div><div class="swatch__chip" style="background:${prim(n)}"></div><div class="swatch__name">${n}</div><div class="swatch__hex">${h}</div></div>`).join('');
     const groups = Object.entries(COLORS.semantic).map(([g, rows]) => `<h3 class="sub">${g}</h3>` + table(['이름', '참조', '쓰는 곳', '코드'], rows.map(([n, ref, use]) => [
@@ -123,24 +117,119 @@ function renderIcons() {
   g.innerHTML = ICONS.map(n => `<div class="icon-cell">${I(n, sz, st)}<span>${n}</span></div>`).join('');
 }
 
+/* ---------- Index pages (Gmarket-style overview · foundations · components) ---------- */
+const sz = (html, v) => html.replace(/--(s|h):\d+px/, m => `${m.split(':')[0]}:${v}px`);
+const wrap = (html, css) => `<span style="display:inline-flex;${css}">${html}</span>`;
+const FDESC = {
+  color: '무채색 위에 브랜드 핑크 한 가지를 포인트로 쓰는 색 체계입니다.',
+  typography: 'Wanted Sans와 Arial, 텍스트 스타일 17개로 모든 글자를 표현합니다.',
+  'spacing-radius': '4의 배수 간격과 5단계 모서리로 화면의 리듬을 맞춥니다.',
+  breakpoint: '1920 데스크톱 기준의 화면 폭 · 컨테이너 · 그리드입니다.',
+  iconography: "로고 '&'처럼 한 곳이 열린 라인 아이콘 17종입니다.",
+  graphics: "로고 '&'의 곡선에서 가져온 롬앤 시그니처 괄호입니다.",
+  'design-token': 'Figma 변수 81개를 그대로 옮긴 CSS 변수입니다.'
+};
+const SV = (d, extra = '') => `<svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ${extra}>${d}</svg>`;
+const FICON = {
+  color: SV('<circle cx="13" cy="14" r="7"/><circle cx="23" cy="14" r="7"/><circle cx="18" cy="23" r="7" fill="currentColor" fill-opacity=".35"/>'),
+  typography: `<span style="font:700 26px/1 var(--font-accent);letter-spacing:-.02em">Aa</span>`,
+  'spacing-radius': SV('<rect x="5" y="9" width="10" height="18" rx="2"/><rect x="21" y="9" width="10" height="18" rx="2"/><path d="M15 18h6M17 16l-2 2 2 2M19 16l2 2-2 2"/>'),
+  breakpoint: SV('<rect x="4" y="7" width="22" height="15" rx="2"/><path d="M11 27h8M15 22v5"/><rect x="25" y="13" width="8" height="15" rx="1.5" fill="var(--color-bg-brand)"/>'),
+  iconography: sz(I('heart', 24), 34),
+  graphics: `<span style="display:flex;gap:10px;align-items:center">${sz(B('m', 'l'), 34)}${sz(B('m', 'r'), 34)}</span>`,
+  'design-token': SV('<path d="M13 7c-3 0-4 1-4 4v3c0 2-1 3-3 4 2 1 3 2 3 4v3c0 3 1 4 4 4M23 7c3 0 4 1 4 4v3c0 2 1 3 3 4-2 1-3 2-3 4v3c0 3-1 4-4 4"/><circle cx="18" cy="18" r="1.6" fill="currentColor"/>')
+};
+const bar = (w, c = '') => `<i class="il-bar ${c}" style="width:${w}px"></i>`;
+const ILL = {
+  button: () => `<div class="il-col" style="width:200px"><div class="il-panel" style="background:var(--color-bg-brand);height:40px;display:grid;place-items:center">${bar(64, 'w')}</div><div class="il-panel" style="height:40px;display:grid;place-items:center;box-shadow:inset 0 0 0 .75px var(--d)">${bar(64)}</div></div>`,
+  'text-field': () => `<div class="il-col" style="width:220px">${bar(40, 'd')}<div class="il-panel" style="background:#fff;height:44px;display:flex;align-items:center;gap:4px;padding:0 14px;box-shadow:inset 0 0 0 .75px var(--k)">${bar(70, 'k')}<i style="width:1.5px;height:16px;background:var(--color-bg-brand)"></i></div>${bar(110, 'pk')}</div>`,
+  select: () => `<div class="il-col" style="width:220px"><div class="il-panel" style="height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;box-shadow:inset 0 0 0 .75px var(--d)">${bar(90, 'k')}${I('chevron-up', 16)}</div><div class="il-panel" style="padding:10px 14px;display:flex;flex-direction:column;gap:12px">${bar(110, 'd')}${bar(80)}${bar(96)}</div></div>`,
+  search: () => `<div class="il-panel" style="width:230px;height:44px;display:flex;align-items:center;gap:10px;padding:0 14px">${I('search', 20)}<i style="width:.75px;height:16px;background:var(--b)"></i>${bar(110)}</div>`,
+  checkbox: () => `<div class="il-col" style="gap:14px">${[1, 0, 0].map(on => `<div class="il-row">${on ? `<span class="il-box" style="background:var(--k);border-color:var(--k);color:#fff;display:grid;place-items:center">${sz(I('check', 16), 12)}</span>` : '<span class="il-box"></span>'}${bar(on ? 120 : 100, on ? 'k' : '')}</div>`).join('')}</div>`,
+  radio: () => `<div class="il-col" style="gap:14px">${[1, 0, 0].map(on => `<div class="il-row"><span class="il-dot" style="${on ? 'border-color:var(--k);display:grid;place-items:center' : ''}">${on ? '<i style="width:6px;height:6px;border-radius:50%;background:var(--k)"></i>' : ''}</span>${bar(on ? 110 : 90, on ? 'k' : '')}</div>`).join('')}</div>`,
+  stepper: () => `<div class="il-panel" style="display:flex;align-items:center;gap:22px;padding:12px 18px;box-shadow:inset 0 0 0 .75px var(--b)"><span style="color:var(--d)">${I('minus', 20)}</span><b style="font:500 18px/1 var(--font-primary)">1</b>${I('plus', 20)}</div>`,
+  tab: () => `<div class="il-row" style="gap:18px">${bar(40)}${bar(36)}<span class="il-row pk" style="gap:6px">${B('s', 'l')}${bar(38, 'pk')}${B('s', 'r')}</span>${bar(40)}</div>`,
+  'select-button': () => `<div class="il-row" style="gap:8px">${[0, 1, 0].map(on => `<span class="il-panel" style="padding:12px 16px;box-shadow:inset 0 0 0 ${on ? '1px var(--k)' : '.75px var(--b)'}">${bar(42, on ? 'k' : '')}</span>`).join('')}</div>`,
+  pagination: () => `<div class="il-row" style="gap:20px;font:400 18px/1 var(--font-primary)"><span style="color:var(--d)">${wrap(I('chevron-right', 16), 'transform:rotate(180deg)')}</span><span class="il-row" style="gap:6px">${B('s', 'l')}1${B('s', 'r')}</span><span style="color:var(--d)">2</span><span style="color:var(--d)">3</span>${I('chevron-right', 16)}</div>`,
+  link: () => `<div class="il-row" style="gap:8px">${bar(80, 'k')}${B('s', 'l')}${I('arrow-right', 16)}${B('s', 'r')}</div>`,
+  'rating-price': () => `<div class="il-col" style="gap:12px"><span class="il-row" style="gap:2px">${I('star', 20, 'fill').repeat(5)}</span><span class="il-row" style="gap:8px"><b class="pk" style="font:600 18px/1 var(--font-primary)">10%</b>${bar(70, 'k')}</span></div>`,
+  'close-box': () => `<div class="il-panel" style="width:200px;padding:14px;display:flex;justify-content:space-between;align-items:flex-start"><div class="il-col">${bar(100, 'd')}${bar(70)}</div><span style="width:18px;height:18px;border-radius:1px;background:var(--b);display:grid;place-items:center;color:#fff">${sz(I('close', 16), 12)}</span></div>`,
+  step: () => `<div class="il-row" style="gap:0">${[1, 0, 0].map((on, i) => `${i ? '<i style="width:40px;height:.75px;background:var(--b)"></i>' : ''}<span style="width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font:500 14px/1 var(--font-primary);${on ? 'background:var(--k);color:#fff' : 'background:#fff;color:var(--d)'}">${i + 1}</span>`).join('')}</div>`,
+  navigation: () => `<div class="il-col" style="gap:14px;width:140px">${bar(60, 'd')}<span class="il-row" style="gap:6px">${B('xs', 'l')}${bar(64, 'k')}${B('xs', 'r')}</span>${bar(76)}${bar(56)}${bar(70)}</div>`,
+  card: () => `<div class="il-col" style="width:118px;gap:8px"><div class="il-img" style="height:120px;position:relative;background:#fff"><span style="position:absolute;top:8px;right:8px">${I('heart', 16)}</span><i style="width:26px;height:70px;border-radius:3px;background:var(--color-bg-brand);opacity:.55"></i></div>${bar(100, 'd')}<span class="il-row" style="gap:6px">${bar(22, 'pk')}${bar(50, 'k')}</span></div>`,
+  'item-tile': () => `<div class="il-img" style="width:240px;height:128px;background:var(--d);position:relative;display:block"><span class="il-row" style="position:absolute;right:12px;bottom:12px;gap:5px;color:#fff">${bar(54, 'w')}${B('xs', 'l')}${sz(I('arrow-right', 16), 12)}${B('xs', 'r')}</span></div>`,
+  list: () => `<div class="il-col" style="gap:10px;width:220px">${[0, 1].map(() => `<div class="il-panel il-row" style="padding:10px;gap:12px"><span class="il-img" style="width:36px;height:46px"></span><span class="il-col" style="gap:8px">${bar(120, 'd')}${bar(70)}</span></div>`).join('')}</div>`,
+  review: () => `<div class="il-panel il-col" style="padding:14px;width:220px;gap:10px"><span class="il-row" style="gap:1px">${I('star', 16, 'fill').repeat(5)}</span>${bar(180, 'd')}${bar(140)}<span class="il-row" style="gap:6px;color:var(--d)">${I('thumb-up', 16)}${bar(30)}${I('thumb-down', 16)}${bar(30)}</span></div>`,
+  accordion: () => `<div class="il-panel" style="width:220px;padding:4px 14px">${[0, 1, 2].map(i => `<div class="il-row" style="justify-content:space-between;height:38px;${i ? 'border-top:.75px solid var(--b)' : ''}">${bar(90, i ? '' : 'd')}<span style="color:var(--d)">${I('chevron-down', 16)}</span></div>`).join('')}</div>`,
+  table: () => `<div class="il-panel" style="width:230px;padding:4px 0">${[0, 1, 2].map(i => `<div class="il-row" style="gap:0;height:34px;${i ? 'border-top:.75px solid var(--b)' : ''}"><span style="width:76px;padding-left:12px">${bar(40, i ? '' : 'd')}</span><span style="padding-left:12px">${bar(i ? 100 : 70, i ? '' : 'd')}</span></div>`).join('')}</div>`,
+  'payment-panel': () => `<div class="il-panel il-col" style="padding:16px;width:180px;gap:12px"><span class="il-row" style="justify-content:space-between">${bar(48)}${bar(40, 'd')}</span><span class="il-row" style="justify-content:space-between">${bar(40)}${bar(34, 'd')}</span><i class="il-line"></i><span class="il-row" style="justify-content:space-between">${bar(36, 'k')}${bar(54, 'pk')}</span><span style="height:32px;border-radius:4px;background:var(--color-bg-brand);display:grid;place-items:center">${bar(50, 'w')}</span></div>`,
+  'top-navigation': () => `<div class="il-panel" style="width:250px;height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 14px"><i class="logo-mark" style="width:56px;height:12px;color:var(--k)"></i><span class="il-row" style="gap:10px">${bar(18)}${bar(18)}${bar(18)}</span><span class="il-row" style="gap:8px">${I('search', 16)}${I('user', 16)}${I('cart', 16)}</span></div>`,
+  footer: () => `<div class="il-panel il-col" style="width:240px;padding:16px;gap:14px;background:#fff"><span class="il-row" style="gap:6px">${bar(70, 'k')}${bar(46, 'pk')}</span><span class="il-row" style="gap:18px;align-items:flex-start">${[0, 1, 2].map(() => `<span class="il-col" style="gap:7px">${bar(36, 'd')}${bar(30)}${bar(26)}</span>`).join('')}</span><i class="il-line"></i>${bar(120)}</div>`
+};
+const tile = ({ href, art, name, en, desc, cls = '', ext = false }) => `<a class="tile ${cls}" href="${href}"${ext ? ' target="_blank" rel="noopener"' : ''}><div class="tile__art">${art}</div><h3 class="tile__name">${name}${ext ? `<span class="tile__ext">${wrap(I('arrow-right', 16), 'transform:rotate(-45deg)')}</span>` : ''}</h3>${en ? `<p class="tile__en">${en}</p>` : ''}${desc ? `<p class="tile__desc">${desc}</p>` : ''}</a>`;
+const ART = {
+  website: `<div style="position:absolute;inset:0;background:var(--gray-900)"></div><div class="art-win" style="left:12%;right:12%;top:14%;bottom:-6%"><div class="art-win__bar"><i></i><i></i><i></i></div><div style="position:relative;height:100%;background:url(assets/images/tile.jpg) center 20%/cover"><i class="logo-mark" style="position:absolute;left:50%;top:14px;transform:translateX(-50%);width:64px;height:13px;color:#fff"></i></div></div>`,
+  foundations: `<div style="position:absolute;inset:0;background:var(--color-bg-brand)"></div><div class="art-win" style="left:10%;top:16%;width:46%;bottom:16%;padding:16px;display:flex;flex-direction:column;justify-content:space-between"><span style="font:700 46px/1 var(--font-accent);letter-spacing:-.03em">Aa</span><span style="display:flex;gap:6px">${['--gray-900', '--gray-600', '--gray-200', '--pink-500'].map(v => `<i style="width:22px;height:22px;border-radius:50%;background:var(${v})"></i>`).join('')}</span></div><div style="position:absolute;right:10%;top:22%;bottom:22%;display:flex;gap:16px;align-items:center;color:#fff">${sz(B('l', 'l'), 96)}${sz(B('l', 'r'), 96)}</div>`,
+  components: `<div style="position:absolute;inset:0;background:var(--color-bg-muted)"></div><div style="position:absolute;inset:0;display:grid;place-items:center"><div class="il" style="--z:.92;flex-direction:row;align-items:flex-start;gap:14px">${ILL.card()}<div class="il-col" style="gap:10px;width:150px"><div class="il-panel" style="height:34px;display:flex;align-items:center;justify-content:space-between;padding:0 10px">${bar(60, 'k')}${I('chevron-down', 16)}</div><div class="il-panel" style="background:var(--color-bg-brand);height:34px;display:grid;place-items:center">${bar(50, 'w')}</div><span class="il-row pk" style="gap:5px;margin-top:6px">${B('s', 'l')}${bar(30, 'pk')}${B('s', 'r')}${bar(26)}${bar(26)}</span></div></div></div>`
+};
+Object.assign(PAGES, {
+  overview() {
+    const art = `<div class="hero__art"><div class="art-win" style="left:4%;top:0;width:64%;height:78%"><div class="art-win__bar"><i></i><i></i><i></i></div><div style="display:flex;gap:12px;padding:14px"><div style="width:42%;aspect-ratio:3/4;background:#fff url(assets/images/product.jpg) center/cover;border-radius:2px"></div><div style="flex:1;display:flex;flex-direction:column;gap:10px"><span class="il-row" style="gap:5px;color:var(--color-text-brand)">${B('xs', 'l')}<b style="font:600 13px/1 var(--font-primary)">LIP</b>${B('xs', 'r')}</span><i class="il-bar" style="width:90%;background:var(--gray-200)"></i><i class="il-bar" style="width:60%;background:var(--gray-200)"></i><span style="font:600 14px/1 var(--font-primary)"><span style="color:var(--color-text-brand)">10%</span> 9,900원</span><span style="margin-top:auto;height:30px;border-radius:4px;background:var(--gray-900)"></span></div></div></div><span class="art-aa" style="right:4%;top:-6px">Aa</span><div class="art-sw" style="right:8%;top:110px"><i style="background:var(--gray-900)"></i><i style="background:var(--gray-600)"></i><i style="background:var(--gray-200)"></i><i style="background:#fff"></i></div><span class="art-chip" style="right:2%;bottom:6%">${wrap(I('heart', 16, 'fill'), 'color:var(--color-icon-brand)')} 207</span><span class="art-chip" style="left:0;bottom:0">구매하기 <span style="display:flex;gap:3px;align-items:center">${B('xs', 'l')}${sz(I('arrow-right', 16), 12)}${B('xs', 'r')}</span></span></div>`;
+    return `<section class="hero"><div><h1 class="hero__title">rom&amp;nd<br>Design System</h1><p class="hero__desc">롬앤 웹사이트 리디자인을 위한 디자인 시스템입니다.<br>Figma의 변수 · 스타일 · 컴포넌트를 그대로 코드로 옮겼습니다.</p></div>${art}</section>`
+      + `<div class="tiles">${tile({ href: '../index.html', art: ART.website, name: '롬앤 웹사이트', en: 'rom&amp;nd Website', ext: true })}${tile({ href: '#/foundations', art: ART.foundations, name: '파운데이션', en: 'Foundations' })}${tile({ href: '#/components', art: ART.components, name: '컴포넌트', en: 'Components' })}</div>`;
+  },
+  foundations() {
+    return `<section class="idx-head"><h1>Foundations</h1><p>파운데이션은 롬앤 화면을 일관되게 만드는 가장 기본적인 시각 요소입니다.</p><p>색 · 글자 · 간격 · 아이콘 · 괄호를 정하고, 모든 컴포넌트가 이 값을 함께 씁니다.</p></section>`
+      + `<div class="tiles">${FOUNDATIONS.map(([id, n]) => `<a class="fcard" href="#/foundations/${id}"><span class="fcard__icon">${FICON[id]}</span><h3>${n}</h3><p>${FDESC[id]}</p></a>`).join('')}</div>`;
+  },
+  components() {
+    return `<section class="idx-head"><h1>Components</h1><p>컴포넌트는 디자인 시스템의 재사용 가능한 구성 요소입니다.</p><p>${COMPONENTS.length}개 컴포넌트 모두 실제 코드로 만들어 눌러 볼 수 있어요.</p></section>`
+      + `<div class="tiles">${COMPONENTS.map(c => tile({ href: `#/components/${c.id}`, cls: 'ccard', art: ILL[c.id] ? `<div class="il">${ILL[c.id]()}</div>` : '', name: c.name, desc: c.intro[0] })).join('')}</div>`;
+  }
+});
+
 /* ---------- Router ---------- */
-function nav(active) {
-  return `<div class="nav__group"><div class="nav__title">Start</div><ul class="nav__list"><li><a href="#/" class="${active === 'overview' ? 'is-active' : ''}">Overview</a></li></ul></div>
-  <div class="nav__group"><div class="nav__title">Foundations</div><ul class="nav__list">${FOUNDATIONS.map(([id, n]) => `<li><a href="#/foundations/${id}" class="${active === id ? 'is-active' : ''}">${n}</a></li>`).join('')}</ul></div>
-  <div class="nav__group"><div class="nav__title">Components</div><ul class="nav__list">${COMPONENTS.map(c => `<li><a href="#/components/${c.id}" class="${active === c.id ? 'is-active' : ''}">${c.name}</a></li>`).join('')}</ul></div>`;
+const NAV_OPEN = new Set();
+function nav(group, active) {
+  const caret = `<button class="nav__caret" data-toggle aria-label="펼치기">${I('chevron-down', 16)}</button>`;
+  const grp = (key, label, href, items) => `<div class="nav__group${NAV_OPEN.has(key) ? ' is-open' : ''}" data-group="${key}"><a class="nav__head${group === key && !active ? ' is-current' : ''}" href="${href}">${caret}${label}</a><ul class="nav__list">${items}</ul></div>`;
+  const li = (href, label, on, ext) => `<li><a href="${href}" class="${on ? 'is-active' : ''}"${ext ? ' target="_blank" rel="noopener"' : ''}>${label}${ext ? wrap(I('arrow-right', 16), 'transform:rotate(-45deg)') : ''}</a></li>`;
+  return grp('overview', 'Overview', '#/', li('#/', 'Introduction', group === 'overview') + li('../index.html', 'rom&amp;nd Website', false, true))
+    + grp('foundations', 'Foundations', '#/foundations', FOUNDATIONS.map(([id, n]) => li(`#/foundations/${id}`, n, active === id)).join(''))
+    + grp('components', 'Components', '#/components', COMPONENTS.map(c => li(`#/components/${c.id}`, c.name, active === c.id)).join(''));
 }
 function route() {
   const [, kind, id] = location.hash.replace(/^#\/?/, '#/').split('/');
-  let html, active;
-  if (kind === 'foundations' && PAGES[id]) { html = PAGES[id](); active = id; }
-  else if (kind === 'components' && COMPONENTS.find(c => c.id === id)) { const c = COMPONENTS.find(c => c.id === id); html = componentPage(c); active = id; }
-  else { html = PAGES.overview(); active = 'overview'; }
-  $('#page').innerHTML = html; $('#nav').innerHTML = nav(active);
-  document.title = `${active === 'overview' ? 'Overview' : ($('.page__title') || {}).textContent} · rom&nd Design System`;
+  let html, group, active = '', crumb;
+  if (kind === 'foundations' && PAGES[id] && FOUNDATIONS.find(f => f[0] === id)) { html = PAGES[id](); group = 'foundations'; active = id; }
+  else if (kind === 'foundations') { html = PAGES.foundations(); group = 'foundations'; }
+  else if (kind === 'components' && COMPONENTS.find(c => c.id === id)) { html = componentPage(COMPONENTS.find(c => c.id === id)); group = 'components'; active = id; }
+  else if (kind === 'components') { html = PAGES.components(); group = 'components'; }
+  else { html = PAGES.overview(); group = 'overview'; }
+  NAV_OPEN.add(group);
+  $('#page').innerHTML = html; $('#nav').innerHTML = nav(group, active); applySearch();
+  const g = { overview: 'Overview', foundations: 'Foundations', components: 'Components' }[group];
+  const title = active ? ($('.page__title') || {}).textContent : '';
+  $('#crumb').textContent = title ? `${g} / ${title}` : g;
+  document.title = `${title || g} · rom&nd Design System`;
   document.body.classList.remove('nav-open'); window.scrollTo(0, 0);
   renderIcons();
   requestAnimationFrame(relayout);
 }
+function applySearch() {
+  const q = ($('#nav-search').value || '').trim().toLowerCase(); const nv = $('#nav');
+  nv.classList.toggle('is-searching', !!q); let any = false;
+  nv.querySelectorAll('.nav__group').forEach(g => { let hit = 0; g.querySelectorAll('.nav__list li').forEach(li => { const ok = !q || li.textContent.toLowerCase().includes(q); li.style.display = ok ? '' : 'none'; hit += ok; }); g.style.display = !q || hit ? '' : 'none'; any = any || hit; });
+  const e = nv.querySelector('.nav__empty'); if (e) e.remove();
+  if (q && !any) nv.insertAdjacentHTML('beforeend', '<p class="nav__empty">검색 결과가 없어요.</p>');
+}
+$('#nav-search').addEventListener('input', applySearch);
+$('#nav').addEventListener('click', e => {
+  const tg = e.target.closest('[data-toggle]'); if (!tg) return;
+  e.preventDefault(); e.stopPropagation();
+  const g = tg.closest('.nav__group'); const k = g.dataset.group;
+  g.classList.toggle('is-open') ? NAV_OPEN.add(k) : NAV_OPEN.delete(k);
+});
 function relayout() { fitWide(); document.querySelectorAll('[data-anatomy]').forEach(drawMarkers); }
 window.addEventListener('hashchange', route);
 window.addEventListener('resize', relayout);
@@ -150,7 +239,8 @@ document.fonts && document.fonts.ready.then(relayout);
 /* ---------- Interactions ---------- */
 document.addEventListener('click', e => {
   const t = e.target;
-  const menu = t.closest('.topbar__menu'); if (menu) { document.body.classList.toggle('nav-open'); return; }
+  if (t.closest('.topbar__menu')) { document.body.classList.add('nav-open'); return; }
+  if (t.closest('.sidebar__close') || t.closest('#scrim')) { document.body.classList.remove('nav-open'); return; }
   const cp = t.closest('[data-copy]'); if (cp) { navigator.clipboard && navigator.clipboard.writeText(cp.dataset.copy); const o = cp.textContent; cp.textContent = '복사됨'; setTimeout(() => cp.textContent = o, 900); return; }
   const seg = t.closest('.seg button'); if (seg) { seg.parentNode.querySelectorAll('button').forEach(b => b.classList.toggle('is-on', b === seg)); renderIcons(); return; }
   if (t.closest('[data-anatomy]')) { e.preventDefault(); return; }
