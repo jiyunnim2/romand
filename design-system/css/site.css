@@ -131,7 +131,7 @@ code, .code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size:
 .anatomy__fig { position: relative; padding: 52px 48px 52px 24px; overflow-x: auto; max-width: 100%; }
 .anatomy__fig > .fig-inner { position: relative; display: inline-block; }
 .mk { position: absolute; width: 20px; height: 20px; border-radius: 50%; background: var(--color-bg-brand); color: var(--color-text-inverse); font: var(--weight-regular) 12px/20px var(--font-primary); text-align: center; z-index: 2; }
-.mk-line { position: absolute; width: 0.75px; background: var(--color-border-brand); z-index: 1; }
+.mk-line { position: absolute; width: 1px; background: var(--color-border-brand); z-index: 1; }
 .parts { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; counter-reset: p; }
 .parts li { counter-increment: p; display: flex; gap: 12px; font: var(--weight-regular) 15px/1.4 var(--font-primary); }
 .parts li::before { content: counter(p); color: var(--color-text-brand); font-weight: var(--weight-semibold); width: 12px; }
