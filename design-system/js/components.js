@@ -23,7 +23,7 @@ const C = {
   field({ state = 'placeholder', value = '', ph = '아이디', msg = '아이디를 입력해 주세요.' } = {}) {
     const v = state === 'filled' || state === 'typing' || state === 'error' ? (value || '아이디') : '';
     const cls = { focus: ' is-focus', typing: ' is-focus', error: ' is-error', disabled: ' is-disabled' }[state] || '';
-    return `<div class="rd-field${cls}"><label class="rd-field__box" data-part="1"><input data-part="2" placeholder="${ph}" value="${v}" ${state === 'disabled' ? 'disabled' : ''}>${state === 'focus' || state === 'typing' ? `<span class="rd-field__mirror" aria-hidden="true"><span>${v}</span><i class="rd-field__caret"></i></span>` : ''}</label>${state === 'error' ? `<span class="rd-field__msg" data-part="3">${msg}</span>` : ''}</div>`;
+    return `<div class="rd-field${cls}"><label class="rd-field__box" data-part="1"><input data-part="2" data-mk="tl" placeholder="${ph}" value="${v}" ${state === 'disabled' ? 'disabled' : ''}>${state === 'focus' || state === 'typing' ? `<span class="rd-field__mirror" aria-hidden="true"><span>${v}</span><i class="rd-field__caret"></i></span>` : ''}</label>${state === 'error' ? `<span class="rd-field__msg" data-part="3" data-mk="b">${msg}</span>` : ''}</div>`;
   },
   select({ size = 'm', state = 'placeholder', text, options = ['일시불', '2개월', '3개월', '6개월'] } = {}) {
     const t = text || (state === 'placeholder' || state === 'disabled' ? '선택해 주세요.' : options[0]);

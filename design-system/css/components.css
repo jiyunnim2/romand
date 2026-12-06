@@ -41,7 +41,7 @@
 .rd-search__in input { width: 100%; }
 .rd-search__in .rd-field__mirror { left: 0; font-size: 15px; }
 .rd-search:focus-within .rd-field__mirror, .rd-search.is-edited .rd-field__mirror { display: none; }
-.rd-field__msg { font: var(--weight-regular) 13px/1.2 var(--font-primary); color: var(--color-text-error); }
+.rd-field__msg { align-self: flex-start; font: var(--weight-regular) 13px/1.2 var(--font-primary); color: var(--color-text-error); }
 .rd-field.is-disabled { opacity: var(--opacity-disabled); }
 .rd-field.is-disabled input { color: var(--color-text-tertiary); cursor: not-allowed; }
 
