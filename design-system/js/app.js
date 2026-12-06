@@ -93,7 +93,7 @@ function drawMarkers(root) {
     const n = el.getAttribute('data-part'); if (seen.has(n)) return; seen.add(n);
     const b = el.getBoundingClientRect(); if (!b.width && !b.height) return;
     const side = el.dataset.mk || ''; const L = 16;
-    if (side) {
+    if (side && side !== 'below') {
       const mk = document.createElement('span'); mk.className = 'mk'; mk.textContent = n;
       const ln = document.createElement('span'); ln.className = 'mk-line';
       const cx = b.left - fb.left + b.width / 2, cy = b.top - fb.top + b.height / 2;
@@ -102,7 +102,7 @@ function drawMarkers(root) {
       else if (side === 'l') { const lx = b.left - fb.left; ln.style.cssText = `left:${lx - L}px;top:${cy}px;width:${L}px;height:0.75px`; mk.style.cssText = `left:${lx - L - 20}px;top:${cy - 10}px`; }
       fig.append(ln, mk); return;
     }
-    const above = Number(n) % 2 === 1; const cx = b.left - fb.left + b.width / 2;
+    const above = side === 'below' ? false : Number(n) % 2 === 1; const cx = b.left - fb.left + b.width / 2;
     const mk = document.createElement('span'); mk.className = 'mk'; mk.textContent = n; mk.style.left = `${cx - 10}px`;
     const ln = document.createElement('span'); ln.className = 'mk-line'; ln.style.left = `${cx}px`;
     if (above) { mk.style.top = '-48px'; ln.style.top = '-28px'; ln.style.height = `${Math.max(b.top - fb.top + 28, 4)}px`; }

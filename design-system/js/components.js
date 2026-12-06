@@ -79,7 +79,7 @@ const C = {
     return `<div class="rd-card${wish ? ' is-wish' : ''}"><div class="rd-card__thumb"><img class="rd-card__img" src="${IMG.product}" alt="" data-part="1" data-mk="l"><button class="rd-card__wish${lock ? ' is-locked' : ''}" aria-label="찜" data-part="2" data-mk="b">${I('heart', 24, wish ? 'fill' : 'open')}</button></div>
       <div class="rd-card__info"><span class="rd-card__name" data-part="3" data-mk="t">${name}</span><span data-part="4">${C.price({ dc, v })}</span></div></div>`;
   },
-  tile() { return `<div class="rd-tile" data-part="1"><img src="${IMG.tile}" alt=""><span class="rd-tile__scrim" data-part="2"></span><span data-part="3" style="position:absolute;right:20px;bottom:20px">${C.link({ tone: 'light', label: '제품 보러가기' })}</span></div>`; },
+  tile() { return `<div class="rd-tile" data-part="1"><img src="${IMG.tile}" alt=""><span class="rd-tile__scrim" data-part="2"></span><span data-part="3" data-mk="below" style="position:absolute;right:20px;bottom:20px">${C.link({ tone: 'light', label: '제품 보러가기' }).replace(/ data-part="\d+"/g, '')}</span></div>`; },
   thead() { return `<div class="rd-thead"><div class="rd-thead__cols"><span>상품명</span><span>색상</span><span>수량</span><span>가격</span></div><div class="rd-divider"></div></div>`; },
   cartItem() {
     return `<div class="rd-cartitem"><div class="rd-cartitem__prod"><img src="${IMG.thumb}" alt="" data-part="1"><div class="rd-stack" data-part="2"><span class="rd-name">롬앤 베러 댄 치크</span><span class="rd-sub">Face - Blush</span></div></div>
