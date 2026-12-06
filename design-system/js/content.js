@@ -59,7 +59,7 @@ const COMPONENTS = [
     do: ['상품 목록 아래 가운데 정렬'], dont: ['현재 페이지를 색만으로 구분하지 않기'] },
   { id: 'link', name: 'Link', intro: ['다른 페이지로 이동하는 글자 링크입니다.', '( → ) 괄호 화살표가 롬앤의 링크 표시입니다.'],
     parts: ['Label', 'Bracket', 'Arrow', 'Bracket'], anatomy: () => C.link({}), try: '마우스를 올려 보세요.',
-    types: [['Dark M', '흰 배경 · 구매하기 · 신제품 보러가기', () => C.link({})], ['Light M', '사진 위 · 제품 보러가기 (Item Tile 안에서는 ( → ) 호버)', () => `<div class="stage--dark" style="display:inline-block">${C.link({ tone: 'light', label: '제품 보러가기' })}</div>`], ['Muted S', '주문상세', () => C.link({ tone: 'muted', size: 's', label: '주문상세' })]],
+    types: [['Dark M', '흰 배경 · 구매하기 · 신제품 보러가기', () => C.link({})], ['Light M', '사진 위 · 제품 보러가기 / Item Tile 안에서는 ( → ) 호버', () => `<div class="stage--dark" style="display:inline-block">${C.link({ tone: 'light', label: '제품 보러가기' })}</div>`], ['Muted S', '주문상세', () => C.link({ tone: 'muted', size: 's', label: '주문상세' })]],
     states: [['Default', '', () => C.link({})], ['Hover', '글자 · 괄호 · 화살표가 핑크로', () => C.link({ state: 'hover' })]],
     spec: [['M', '글자 16 · 괄호 16 · 화살표 20', 'body/lg · bracket S · arrow 20'], ['S', '글자 14 · 괄호 12 · 화살표 16', 'body/sm · bracket XS · arrow 16'], ['간격', '글자–괄호 8 · 괄호–화살표 4', 'space/8 · space/4'], ['Hover', '글자 · 괄호 · 화살표 핑크', 'text/brand · icon/brand']],
     do: ['텍스트 크기 규칙으로 괄호 · 화살표 크기 고르기 (13·14→12/16, 15·16→16/20)'], dont: ['괄호와 화살표 색을 다르게 쓰지 않기'] },
