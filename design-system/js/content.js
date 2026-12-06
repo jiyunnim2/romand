@@ -93,7 +93,7 @@ const COMPONENTS = [
     spec: [['Tile', '860 × 567 (2칸) · 크기 조절 가능', '이미지'], ['Scrim', '아래 110 · 투명 → 검정 20%', 'bg/scrim-soft'], ['Link', '오른쪽 아래 20 안쪽', 'Link Light M']],
     do: ['카드 2칸 폭에 맞추기'], dont: ['링크 아래 그라데이션 빼지 않기 (가독성)'] },
   { id: 'list', name: 'List', intro: ['장바구니 · 주문서 · 마이페이지의 상품 줄입니다.', '사진 왼쪽, 정보 오른쪽의 같은 구조를 씁니다.'],
-    parts: ['Image (3:4)', 'Name + Category', 'Option', 'Quantity Stepper M', 'Price', 'Remove (close 16)'], anatomy: () => C.cartItem(),
+    parts: ['Image (3:4)', 'Name + Category', 'Option', 'Quantity Stepper M', 'Price', 'Remove (close 16)'], anatomy: () => C.cartItem(), gap: 80,
     types: [['Table Header', '장바구니 열 제목 + 구분선', () => C.thead()], ['Cart Item', '장바구니 상품 줄 1040', () => C.cartItem()], ['Order Item', '주문서 총 상품 펼침 340', () => C.orderItem()], ['Order History · 배송중', '마이페이지 1180 · Outline 버튼', () => C.history({})], ['Order History · 배송완료', 'Muted 버튼', () => C.history({ shipping: false })]],
     spec: [['Cart Item', '1040 · 열 360 / 240 / 240 / 104', 'Table Header와 같은 열'], ['Image', '3:4 비율 (장바구니 · 마이페이지 폭 88 / 주문서 폭 40)', '이미지'], ['Text', '이름 14 · 옵션 13 · 가격 14', 'body/sm · label/sm'], ['간격', '사진→정보 32 (주문서 20) · 이름→옵션 4~8', 'space/32 · space/20 · space/4'], ['Divider', '사각형 두께 1', 'border/subtle']],
     do: ['열 폭을 Table Header와 맞추기', '상태(배송중)는 핑크, 완료는 회색'], dont: ['줄마다 구분선 두께를 다르게 쓰지 않기'] },

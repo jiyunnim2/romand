@@ -96,8 +96,8 @@ const C = {
       <span class="rd-history__status${shipping ? ' is-shipping' : ''}">${shipping ? '배송중' : '배송완료'}</span><div class="rd-history__actions">${b.map(([s, l]) => C.button({ style: s, size: 'm', label: l })).join('')}</div></div></div>`;
   },
   review() {
-    return `<div class="rd-review"><div class="rd-review__content"><span data-part="1" style="align-self:flex-start">${C.rating()}</span><div class="rd-review__body" data-part="2"><span class="rd-review__text">롬앤 틴트 중에서 제일 마음에 들어요. 색도 맑고 촉촉해서 하루 종일 편하게 바를 수 있고, 각질 부각도 없어서 재구매 의사 있습니다.</span><span class="rd-opt rd-opt--muted">롬앤 글래스팅 컬러 글로스 - 01 피치 미</span></div>
-      <div class="rd-review__actions" data-part="3"><span>+2</span><span class="rd-review__act">${I('thumb-up', 16)}도움돼요</span><span class="rd-review__act">${I('thumb-down', 16)}도움안돼요</span><span class="rd-vline"></span><span>댓글 0</span></div></div>
+    return `<div class="rd-review"><div class="rd-review__content"><span data-part="1" style="align-self:flex-start">${C.rating()}</span><div class="rd-review__body" data-part="2" data-mk="t"><span class="rd-review__text">롬앤 틴트 중에서 제일 마음에 들어요. 색도 맑고 촉촉해서 하루 종일 편하게 바를 수 있고, 각질 부각도 없어서 재구매 의사 있습니다.</span><span class="rd-opt rd-opt--muted">롬앤 글래스팅 컬러 글로스 - 01 피치 미</span></div>
+      <div class="rd-review__actions" data-part="3" data-mk="b"><span>+2</span><span class="rd-review__act">${I('thumb-up', 16)}도움돼요</span><span class="rd-review__act">${I('thumb-down', 16)}도움안돼요</span><span class="rd-vline"></span><span>댓글 0</span></div></div>
       <div class="rd-review__author"><span class="rd-review__bar" data-part="4"></span><div class="rd-review__meta" data-part="5"><div class="rd-stack rd-stack--4"><span class="rd-review__user">jiy******</span><span class="rd-body-sm" style="font:400 14px/1.4 var(--font-primary);color:var(--color-text-secondary)">님의 리뷰입니다.</span></div><span class="rd-review__date">2026.09.16</span></div></div></div>`;
   },
   accordion({ open = false } = {}) {
@@ -107,7 +107,7 @@ const C = {
     return `<div class="rd-sum rd-sum--${type}"><span data-part="1">${l}</span>${type === 'total' ? `<b data-part="2">${v}</b>` : `<span data-part="2">${v}</span>`}</div>`;
   },
   payPanel() {
-    return `<div class="rd-paypanel" data-part="1"><div class="rd-paypanel__grp"><span data-part="2">카드사 선택</span><span data-part="3">${C.select({ size: 'm', state: 'placeholder', options: ['롬앤카드', '핑크카드', '글래스팅카드'] })}</span></div><div class="rd-paypanel__grp"><span data-part="4">할부</span><span data-part="5">${C.select({ size: 'm', state: 'selected' })}</span></div></div>`;
+    return `<div class="rd-paypanel" data-part="1" data-mk="tl"><div class="rd-paypanel__grp"><span data-part="2">카드사 선택</span><span data-part="3">${C.select({ size: 'm', state: 'placeholder', options: ['롬앤카드', '핑크카드', '글래스팅카드'] })}</span></div><div class="rd-paypanel__grp"><span data-part="4">할부</span><span data-part="5">${C.select({ size: 'm', state: 'selected' })}</span></div></div>`;
   },
   header({ tone = 'dark' } = {}) {
     return `<div class="rd-header rd-header--${tone}"><nav class="rd-header__menu" data-part="1"><a>SHOP</a><a>BRAND</a><a>EVENT</a><a>COMMUNITY</a><a class="is-brand" data-part="2">PINK OFFICE</a></nav><span class="rd-header__logo" data-part="3"></span><div class="rd-header__icons" data-part="4">${I('search')}${I('user')}${I('cart')}</div></div>`;

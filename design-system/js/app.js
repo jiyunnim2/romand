@@ -74,7 +74,7 @@ const PAGES = {
 };
 
 function componentPage(c) {
-  const samples = arr => `<div class="stage"><div class="samples">${arr.map(([n, d, f]) => `<div class="sample">${f()}<span class="sample__name">${n}</span>${d ? `<span class="sample__desc">${d}</span>` : ''}</div>`).join('')}</div></div>`;
+  const samples = arr => `<div class="stage"><div class="samples"${c.gap ? ` style="row-gap:${c.gap}px"` : ''}>${arr.map(([n, d, f]) => `<div class="sample">${f()}<span class="sample__name">${n}</span>${d ? `<span class="sample__desc">${d}</span>` : ''}</div>`).join('')}</div></div>`;
   return head('Components', c.name, c.intro)
     + sec('Anatomy', '구성 요소', `<div class="anatomy"><div class="anatomy__fig"><div class="fig-inner" data-anatomy>${c.anatomy()}</div></div><ol class="parts">${c.parts.map(p => `<li>${p}</li>`).join('')}</ol></div>`)
     + (c.extra ? sec('Example', '예시', `${c.try ? `<p class="try">${c.try}</p>` : ''}<div class="stage">${c.extra()}</div>`) : '')
@@ -93,7 +93,7 @@ function drawMarkers(root) {
     const n = el.getAttribute('data-part'); if (seen.has(n)) return; seen.add(n);
     const b = el.getBoundingClientRect(); if (!b.width && !b.height) return;
     const side = el.dataset.mk || ''; const L = 16;
-    if (side && side !== 'below') {
+    if (side && side !== 'below' && side !== 'tl') {
       const mk = document.createElement('span'); mk.className = 'mk'; mk.textContent = n;
       const ln = document.createElement('span'); ln.className = 'mk-line';
       const cx = b.left - fb.left + b.width / 2, cy = b.top - fb.top + b.height / 2;
@@ -102,7 +102,7 @@ function drawMarkers(root) {
       else if (side === 'l') { const lx = b.left - fb.left; ln.style.cssText = `left:${lx - L}px;top:${cy}px;width:${L}px;height:0.75px`; mk.style.cssText = `left:${lx - L - 20}px;top:${cy - 10}px`; }
       fig.append(ln, mk); return;
     }
-    const above = side === 'below' ? false : Number(n) % 2 === 1; const cx = b.left - fb.left + b.width / 2;
+    const above = side === 'below' ? false : side === 'tl' ? true : Number(n) % 2 === 1; const cx = side === 'tl' ? b.left - fb.left + 24 : b.left - fb.left + b.width / 2;
     const mk = document.createElement('span'); mk.className = 'mk'; mk.textContent = n; mk.style.left = `${cx - 10}px`;
     const ln = document.createElement('span'); ln.className = 'mk-line'; ln.style.left = `${cx}px`;
     if (above) { mk.style.top = '-48px'; ln.style.top = '-28px'; ln.style.height = `${Math.max(b.top - fb.top + 28, 4)}px`; }
