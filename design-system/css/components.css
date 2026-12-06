@@ -34,14 +34,13 @@
 .rd-field__box { position: relative; }
 .rd-field__mirror { position: absolute; left: var(--space-12); top: 0; bottom: 0; display: flex; align-items: center; pointer-events: none; font: var(--weight-regular) 16px/1.4 var(--font-primary); white-space: pre; }
 .rd-field__mirror span { visibility: hidden; }
-.rd-field__caret { display: block; width: 1px; height: 1.25em; margin-left: 1px; background: var(--color-text-primary); animation: rd-blink 1.06s steps(1) infinite; }
+.rd-field__caret { display: block; width: 1px; height: 1.25em; margin-left: 1px; background: var(--color-text-primary); }
 .rd-field__mirror span:empty + .rd-field__caret { margin-left: -3px; }
 .rd-field__box:focus-within .rd-field__mirror, .rd-field.is-edited .rd-field__mirror { display: none; }
 .rd-search__in { position: relative; flex: 1; min-width: 0; display: flex; align-items: center; align-self: stretch; }
 .rd-search__in input { width: 100%; }
 .rd-search__in .rd-field__mirror { left: 0; font-size: 15px; }
 .rd-search:focus-within .rd-field__mirror, .rd-search.is-edited .rd-field__mirror { display: none; }
-@keyframes rd-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
 .rd-field__msg { font: var(--weight-regular) 13px/1.2 var(--font-primary); color: var(--color-text-error); }
 .rd-field.is-disabled { opacity: var(--opacity-disabled); }
 .rd-field.is-disabled input { color: var(--color-text-tertiary); cursor: not-allowed; }
