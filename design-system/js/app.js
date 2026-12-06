@@ -25,7 +25,7 @@ const PAGES = {
       + sec('Primitives', '실제 색 값 — 화면에 직접 쓰지 않습니다', `<div class="swatches">${sw}</div>`) + sec('Semantic', '역할별 색 — 코드 이름을 누르면 복사돼요', groups);
   },
   typography() {
-    const rows = TYPES.map(([n, cls, fs, w, lh, use]) => `<div class="type-row"><div class="t-${cls}" style="color:var(--color-text-primary)">${cls.startsWith('display') ? 'Find your color' : '롬앤 글래스팅 컬러 글로스'}</div><div class="type-row__meta"><b>${n}</b>${fs}px · ${w} · ${lh}<br>${use}</div></div>`).join('');
+    const rows = TYPES.map(([n, cls, fs, w, lh, use]) => `<div class="type-row"><div class="t-${cls}" style="color:var(--color-text-primary)">${cls.startsWith('display') ? 'Find your color' : '좋아하는 색을 고르는 설렘, 롬앤'}</div><div class="type-row__meta"><b>${n}</b>${fs}px · ${w} · ${lh}<br>${use}</div></div>`).join('');
     return head('Foundations', 'Typography', '한글과 본문은 Wanted Sans, 영문 강조는 Arial을 씁니다. 텍스트 스타일 17개로 모든 글자를 표현합니다.')
       + sec('Typeface', '', table(['역할', '글꼴', '굵기', '토큰'], [['Primary', '<span style="font-family:var(--font-primary)">Wanted Sans</span>', 'Regular · Medium · SemiBold · Bold', 'font/primary'], ['Accent', '<span style="font-family:var(--font-accent)">Arial</span>', 'Regular · Bold', 'font/accent']]))
       + sec('Type Scale', 'heading · title · body · label · accent', rows)
