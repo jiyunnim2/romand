@@ -230,7 +230,21 @@ $('#nav').addEventListener('click', e => {
   const g = tg.closest('.nav__group'); const k = g.dataset.group;
   g.classList.toggle('is-open') ? NAV_OPEN.add(k) : NAV_OPEN.delete(k);
 });
-function relayout() { fitWide(); document.querySelectorAll('[data-anatomy]').forEach(drawMarkers); }
+/* ---------- Align samples: same-row demos share one height so names/descriptions line up ---------- */
+function wrapSamples() {
+  document.querySelectorAll('.sample').forEach(s => {
+    const f = s.firstElementChild; if (!f || f.classList.contains('sample__demo')) return;
+    const d = document.createElement('div'); d.className = 'sample__demo'; s.insertBefore(d, f); d.appendChild(f);
+  });
+}
+function alignSamples() {
+  document.querySelectorAll('.samples').forEach(box => {
+    const demos = [...box.querySelectorAll(':scope > .sample > .sample__demo')]; demos.forEach(d => { d.style.minHeight = ''; });
+    const rows = new Map(); demos.forEach(d => { const k = Math.round(d.parentNode.offsetTop); (rows.get(k) || rows.set(k, []).get(k)).push(d); });
+    rows.forEach(ds => { const h = Math.max(...ds.map(d => d.getBoundingClientRect().height)); ds.forEach(d => { const z = parseFloat(d.style.zoom) || 1; d.style.minHeight = `${h / z}px`; }); });
+  });
+}
+function relayout() { wrapSamples(); fitWide(); alignSamples(); document.querySelectorAll('[data-anatomy]').forEach(drawMarkers); }
 window.addEventListener('hashchange', route);
 window.addEventListener('resize', relayout);
 window.addEventListener('load', relayout);
