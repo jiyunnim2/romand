@@ -169,6 +169,16 @@
 .rd-tile { position: relative; width: 860px; height: 567px; overflow: hidden; max-width: 100%; }
 .rd-tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .rd-tile__scrim { position: absolute; left: 0; right: 0; bottom: 0; height: 110px; background: linear-gradient(to bottom, rgba(0,0,0,0), var(--color-bg-scrim-soft)); }
+.rd-tile { cursor: pointer; }
+.rd-tile__dim { position: absolute; inset: 0; background: var(--color-bg-dim); opacity: 0; transition: opacity .35s ease; pointer-events: none; }
+.rd-tile__hover { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 40px; opacity: 0; transition: opacity .35s ease; pointer-events: none; }
+.rd-tile__hover img { position: static; display: block; width: 40px; height: 102px; object-fit: fill; }
+.rd-tile__hover .rd-tile__arrow { width: 120px; height: 120px; transition: transform .35s ease; }
+.rd-tile__hover .rd-tile__paren-r { transform: rotate(180deg); }
+.rd-tile__link { transition: opacity .35s ease; }
+.rd-tile:hover .rd-tile__dim, .rd-tile.is-hover .rd-tile__dim, .rd-tile:hover .rd-tile__hover, .rd-tile.is-hover .rd-tile__hover { opacity: 1; }
+.rd-tile:hover .rd-tile__link, .rd-tile.is-hover .rd-tile__link { opacity: 0; }
+.rd-tile:hover .rd-tile__arrow { transform: translateX(8px); }
 
 /* ---------- List ---------- */
 .rd-thead { width: 1040px; display: flex; flex-direction: column; gap: var(--space-8); }
