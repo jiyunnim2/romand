@@ -77,7 +77,7 @@ function componentPage(c) {
   const samples = arr => `<div class="stage"><div class="samples">${arr.map(([n, d, f]) => `<div class="sample">${f()}<span class="sample__name">${n}</span>${d ? `<span class="sample__desc">${d}</span>` : ''}</div>`).join('')}</div></div>`;
   return head('Components', c.name, c.intro)
     + sec('Anatomy', '구성 요소', `<div class="anatomy"><div class="anatomy__fig"><div class="fig-inner" data-anatomy>${c.anatomy()}</div></div><ol class="parts">${c.parts.map(p => `<li>${p}</li>`).join('')}</ol></div>`)
-    + (c.extra ? sec('Example', '', `${c.try ? `<p class="try">${c.try}</p>` : ''}<div class="stage">${c.extra()}</div>`) : '')
+    + (c.extra ? sec('Example', '예시', `${c.try ? `<p class="try">${c.try}</p>` : ''}<div class="stage">${c.extra()}</div>`) : '')
     + (c.types ? sec('Type', '종류와 쓰임', (c.try && !c.extra ? `<p class="try">${c.try}</p>` : '') + samples(c.types)) : '')
     + (c.sizes ? sec('Size', '', samples(c.sizes)) : '')
     + (c.states ? sec('State', '상태', (c.try && !c.extra && !c.types ? `<p class="try">${c.try}</p>` : '') + samples(c.states)) : '')
@@ -253,6 +253,7 @@ document.addEventListener('click', e => {
   const sn = t.closest('.rd-sidenav button'); if (sn && sn.parentNode.children.length > 1) { sn.parentNode.querySelectorAll('button').forEach(x => x.classList.toggle('is-selected', x === sn)); return; }
   const st = t.closest('.rd-stepper button'); if (st && !st.disabled) { const w = st.parentNode, n = w.querySelector('.rd-stepper__n'); const v = Math.max(1, +n.textContent + +st.dataset.step); n.textContent = v; w.querySelector('[data-step="-1"]').disabled = v <= 1; return; }
   const wish = t.closest('.rd-card__wish'); if (wish) { const card = wish.closest('.rd-card'); const on = card.classList.toggle('is-wish'); wish.innerHTML = I('heart', 24, on ? 'fill' : 'open'); return; }
+  const rl = t.closest('.rd-radio'); if (rl) { const inp = rl.querySelector('input'); if (!inp.disabled && document.querySelectorAll(`input[type=radio][name="${inp.name}"]`).length === 1) { e.preventDefault(); inp.checked = !inp.checked; } return; }
   const acc = t.closest('.rd-acc__head'); if (acc) { acc.parentNode.classList.toggle('is-open'); return; }
 });
 
