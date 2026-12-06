@@ -58,14 +58,14 @@ button { font-family: inherit; }
 .tile:hover .tile__art { transform: translateY(-4px); box-shadow: 0 8px 20px rgba(50, 36, 41, .3); }
 .tile__name { margin: 16px 4px 4px; font: var(--weight-medium) 22px/1.3 var(--font-primary); }
 .tile__en { margin: 0 4px; font: var(--weight-regular) 14px/1.4 var(--font-primary); color: var(--color-text-tertiary); }
-.tile__desc { margin: 2px 4px 0; font: var(--weight-regular) 15px/1.4 var(--font-primary); color: var(--color-text-tertiary); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.tile__desc { margin: 2px 4px 0; font: var(--weight-regular) 15px/1.5 var(--font-primary); color: var(--color-text-tertiary); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .tile__ext { display: inline-block; vertical-align: -2px; margin-left: 4px; }
 .fcard { display: flex; flex-direction: column; gap: 16px; padding: 24px 24px 28px; border: 0.75px solid var(--color-border-subtle); border-radius: 12px; text-decoration: none; color: var(--color-text-primary); transition: border-color .2s, transform .2s, box-shadow .2s; }
-.fcard:hover { border-color: var(--color-border-brand); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(50, 36, 41, .3); }
+.fcard:hover { border-color: var(--color-border-brand); transform: translateY(-2px); box-shadow: inset 0 0 0 1px var(--color-border-brand), 0 8px 20px rgba(50, 36, 41, .3); }
 .fcard__icon { width: 64px; height: 64px; border-radius: 12px; background: var(--color-bg-brand); color: var(--color-text-inverse); display: grid; place-items: center; }
 .fcard__icon svg { width: 36px; height: 36px; display: block; }
 .fcard h3 { margin: 8px 0 0; font: var(--weight-medium) 22px/1.3 var(--font-primary); }
-.fcard p { margin: 0; font: var(--weight-regular) 15px/1.4 var(--font-primary); color: var(--color-text-tertiary); }
+.fcard p { margin: 0; font: var(--weight-regular) 15px/1.5 var(--font-primary); color: var(--color-text-tertiary); }
 .ccard .tile__art { background: var(--color-bg-muted); display: grid; place-items: center; }
 
 /* Illustrations (component thumbnails) — neutral wireframes, pink only for the brand moment */
