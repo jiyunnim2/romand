@@ -23,7 +23,7 @@ const C = {
   field({ state = 'placeholder', value = '', ph = '아이디', msg = '아이디를 입력해 주세요.' } = {}) {
     const v = state === 'filled' || state === 'typing' || state === 'error' ? (value || 'romand') : '';
     const cls = { focus: ' is-focus', typing: ' is-focus', error: ' is-error', disabled: ' is-disabled' }[state] || '';
-    return `<div class="rd-field${cls}"><label class="rd-field__box" data-part="1"><input data-part="2" placeholder="${ph}" value="${v}" ${state === 'disabled' ? 'disabled' : ''}></label>${state === 'error' ? `<span class="rd-field__msg" data-part="3">${msg}</span>` : ''}</div>`;
+    return `<div class="rd-field${cls}"><label class="rd-field__box" data-part="1"><input data-part="2" placeholder="${ph}" value="${v}" ${state === 'disabled' ? 'disabled' : ''}>${state === 'focus' || state === 'typing' ? `<span class="rd-field__mirror" aria-hidden="true"><span>${v}</span><i class="rd-field__caret"></i></span>` : ''}</label>${state === 'error' ? `<span class="rd-field__msg" data-part="3">${msg}</span>` : ''}</div>`;
   },
   select({ size = 'm', state = 'placeholder', text, options = ['일시불', '2개월', '3개월', '6개월'] } = {}) {
     const t = text || (state === 'placeholder' || state === 'disabled' ? '선택해 주세요.' : options[0]);
@@ -36,7 +36,7 @@ const C = {
     return `<button class="rd-dropdown rd-dropdown--${size}"><span>${label}</span>${I('chevron-down', size === 'm' ? 20 : 16)}</button>`;
   },
   search({ state = 'default', ph = '리뷰 키워드 검색하기' } = {}) {
-    return `<label class="rd-search${state !== 'default' ? ' is-focus' : ''}" data-part="1">${I('search', 20, 'open', 'data-part="2"')}<span class="rd-search__div" data-part="3"></span><input data-part="4" placeholder="${ph}" value="${state === 'typing' ? '촉촉한 틴트' : ''}"></label>`;
+    return `<label class="rd-search${state !== 'default' ? ' is-focus' : ''}" data-part="1">${I('search', 20, 'open', 'data-part="2"')}<span class="rd-search__div" data-part="3"></span><span class="rd-search__in"><input data-part="4" placeholder="${ph}" value="${state === 'typing' ? '촉촉한 틴트' : ''}">${state !== 'default' ? `<span class="rd-field__mirror" aria-hidden="true"><span>${state === 'typing' ? '촉촉한 틴트' : ''}</span><i class="rd-field__caret"></i></span>` : ''}</span></label>`;
   },
   check({ on = false, disabled = false, label = '[필수] 구매 조건 확인 및 결제 진행 동의' } = {}) {
     return `<label class="rd-check${disabled ? ' is-disabled' : ''}"><input type="checkbox" ${on ? 'checked' : ''} ${disabled ? 'disabled' : ''}><span class="rd-check__box" data-part="1">${I('check', 16, 'open', 'data-part="2" style="--s:10px;--src:url(../assets/icons/check/open-16.svg)"')}</span><span class="rd-check__label" data-part="3">${label}</span></label>`;

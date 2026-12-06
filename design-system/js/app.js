@@ -256,5 +256,6 @@ document.addEventListener('click', e => {
   const acc = t.closest('.rd-acc__head'); if (acc) { acc.parentNode.classList.toggle('is-open'); return; }
 });
 
+document.addEventListener('input', e => { const f = e.target.closest && e.target.closest('.rd-field, .rd-search'); if (f) f.classList.add('is-edited'); });
 document.body.insertAdjacentHTML('afterbegin', '');
 route();
