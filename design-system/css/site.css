@@ -120,6 +120,7 @@ code, .code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size:
 .sample__name { font: var(--weight-semibold) 14px/1.3 var(--font-primary); }
 .sample__desc { font: var(--weight-regular) 13px/1.4 var(--font-primary); color: var(--color-text-tertiary); max-width: 440px; }
 .try { font: var(--weight-regular) 13px/1.4 var(--font-primary); color: var(--color-text-brand); margin: -12px 0 20px; }
+.sec__title + .try { margin: 0 0 24px; }
 
 /* Anatomy */
 .anatomy { display: flex; gap: 24px 64px; align-items: center; flex-wrap: wrap; }
