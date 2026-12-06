@@ -91,7 +91,7 @@ const COMPONENTS = [
   { id: 'item-tile', name: 'Item Tile', intro: ['상품 목록 사이에 큰 사진 배너를 넣습니다.', '사진 아래 그라데이션 위에 링크를 둡니다.'],
     parts: ['Image', 'Scrim (그라데이션)', 'Link (Light)'], anatomy: () => C.tile(),
     try: '사진에 마우스를 올려 보세요.',
-    states: [['Default', '링크 Light M', () => C.tile()], ['Hover', '검정 40% 딤 · 가운데 ( → ) · 링크 숨김', () => C.tile({ hover: true })]],
+    states: [['Default', '링크 Light M', () => `<div style="zoom:.62">${C.tile()}</div>`], ['Hover', '검정 40% 딤 · 가운데 ( → ) · 링크 숨김', () => `<div style="zoom:.62">${C.tile({ hover: true })}</div>`]],
     spec: [['Tile', '860 × 567 (2칸) · 크기 조절 가능', '이미지'], ['Scrim', '아래 110 · 투명 → 검정 20%', 'bg/scrim-soft'], ['Link', '오른쪽 아래 20 안쪽', 'Link Light M'], ['Hover', '딤 40% · 괄호 40×102 · 화살표 120 · 간격 40 · 링크 숨김', 'bg/dim']],
     do: ['카드 2칸 폭에 맞추기'], dont: ['링크 아래 그라데이션 빼지 않기 (가독성)'] },
   { id: 'list', name: 'List', intro: ['장바구니 · 주문서 · 마이페이지의 상품 줄입니다.', '사진 왼쪽, 정보 오른쪽의 같은 구조를 씁니다.'],
