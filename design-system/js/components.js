@@ -115,7 +115,7 @@ const C = {
   footer() {
     return `<footer class="rd-footer"><div class="rd-footer__top"><div class="rd-footer__slogan" data-part="1">Find your color,<br><em>rom&amp;nd</em> is with you</div>
       <div class="rd-footer__right"><div class="rd-footer__cols" data-part="2" data-mk="t"><div class="rd-footer__col"><h5>Customer</h5><ul><li>주문내역</li><li>FAQ</li></ul></div><div class="rd-footer__col"><h5>Business</h5><ul><li>제휴문의</li><li>해외수출문의</li></ul></div><div class="rd-footer__col"><h5>Find us</h5><ul><li>PINK OFFICE</li><li>인스타그램</li><li>올리브영</li></ul></div></div>
-      <div class="rd-footer__info" data-part="3" data-mk="l"><strong>(주)아이패밀리에스씨</strong><p>서울특별시 송파구 동남로 122 (문정동) COLLECTED 빌딩<i></i>고객센터 : 1670-2238 AM 10:00 ~ PM 17:00<br>사업자등록번호 : 120-86-00633<i></i>통신 판매업 신고 번호 : 제 2022-서울송파-1690호<i></i>대표자 : 김태욱, 김성현</p></div></div></div>
+      <div class="rd-footer__info" data-part="3" data-mk="r"><strong>(주)아이패밀리에스씨</strong><p>서울특별시 송파구 동남로 122 (문정동) COLLECTED 빌딩<i></i>고객센터 : 1670-2238 AM 10:00 ~ PM 17:00<br>사업자등록번호 : 120-86-00633<i></i>통신 판매업 신고 번호 : 제 2022-서울송파-1690호<i></i>대표자 : 김태욱, 김성현</p></div></div></div>
       <div class="rd-footer__bottom" data-part="4"><span>© 2023. iFamilySC Co., Ltd. all rights reserved.</span><span class="rd-footer__legal"><span>개인정보처리방침</span><span>이용약관</span></span></div></footer>`;
   }
 };

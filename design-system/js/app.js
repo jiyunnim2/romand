@@ -99,6 +99,7 @@ function drawMarkers(root) {
       const cx = b.left - fb.left + b.width / 2, cy = b.top - fb.top + b.height / 2;
       if (side === 't') { const top = b.top - fb.top; ln.style.cssText = `left:${cx}px;top:${top - L}px;height:${L}px`; mk.style.cssText = `left:${cx - 10}px;top:${top - L - 20}px`; }
       else if (side === 'b') { const bot = b.bottom - fb.top; ln.style.cssText = `left:${cx}px;top:${bot}px;height:${L}px`; mk.style.cssText = `left:${cx - 10}px;top:${bot + L}px`; }
+      else if (side === 'r') { const rx = b.right - fb.left; ln.style.cssText = `left:${rx}px;top:${cy}px;width:${L}px;height:0.75px`; mk.style.cssText = `left:${rx + L}px;top:${cy - 10}px`; }
       else if (side === 'l') { const lx = b.left - fb.left; ln.style.cssText = `left:${lx - L}px;top:${cy}px;width:${L}px;height:0.75px`; mk.style.cssText = `left:${lx - L - 20}px;top:${cy - 10}px`; }
       fig.append(ln, mk); return;
     }
@@ -114,7 +115,7 @@ function drawMarkers(root) {
 /* ---------- Fit wide components to the page width (visual zoom, real sizes kept) ---------- */
 function fitWide() {
   const page = $('.page'); if (!page) return;
-  const avail = page.clientWidth - 48;
+  const avail = page.clientWidth - 72;
   const targets = [...document.querySelectorAll('.fig-inner > *:first-child, .sample > *:first-child, .stage > *:first-child:not(.samples)')];
   targets.forEach(el => { el.style.zoom = ''; });
   targets.forEach(el => { const w = el.scrollWidth; if (w > avail) el.style.zoom = (avail / w).toFixed(3); });

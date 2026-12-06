@@ -128,7 +128,7 @@ code, .code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size:
 /* Anatomy */
 .anatomy { display: flex; gap: 24px 64px; align-items: center; flex-wrap: wrap; }
 .anatomy__fig { min-width: 0; }
-.anatomy__fig { position: relative; padding: 52px 24px; overflow-x: auto; max-width: 100%; }
+.anatomy__fig { position: relative; padding: 52px 48px 52px 24px; overflow-x: auto; max-width: 100%; }
 .anatomy__fig > .fig-inner { position: relative; display: inline-block; }
 .mk { position: absolute; width: 20px; height: 20px; border-radius: 50%; background: var(--color-bg-brand); color: var(--color-text-inverse); font: var(--weight-regular) 12px/20px var(--font-primary); text-align: center; z-index: 2; }
 .mk-line { position: absolute; width: 0.75px; background: var(--color-border-brand); z-index: 1; }
