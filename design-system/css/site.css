@@ -54,14 +54,14 @@ button { font-family: inherit; }
 .idx-head p + p { margin-top: 2px; }
 .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 20px; margin-top: 32px; }
 .tile { display: flex; flex-direction: column; text-decoration: none; color: var(--color-text-primary); }
-.tile__art { position: relative; overflow: hidden; aspect-ratio: 16 / 9; border-radius: 12px; transition: transform .2s; }
-.tile:hover .tile__art { transform: translateY(-4px); }
+.tile__art { position: relative; overflow: hidden; aspect-ratio: 16 / 9; border-radius: 12px; transition: transform .2s, box-shadow .2s; }
+.tile:hover .tile__art { transform: translateY(-4px); box-shadow: 0 8px 20px rgba(50, 36, 41, .3); }
 .tile__name { margin: 16px 4px 4px; font: var(--weight-medium) 22px/1.3 var(--font-primary); }
 .tile__en { margin: 0 4px; font: var(--weight-regular) 14px/1.4 var(--font-primary); color: var(--color-text-tertiary); }
 .tile__desc { margin: 2px 4px 0; font: var(--weight-regular) 14px/1.5 var(--font-primary); color: var(--color-text-tertiary); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .tile__ext { display: inline-block; vertical-align: -2px; margin-left: 4px; }
-.fcard { display: flex; flex-direction: column; gap: 16px; padding: 24px 24px 28px; border: 0.75px solid var(--color-border-subtle); border-radius: 12px; text-decoration: none; color: var(--color-text-primary); transition: border-color .2s, transform .2s; }
-.fcard:hover { border-color: var(--color-border-brand); transform: translateY(-2px); }
+.fcard { display: flex; flex-direction: column; gap: 16px; padding: 24px 24px 28px; border: 0.75px solid var(--color-border-subtle); border-radius: 12px; text-decoration: none; color: var(--color-text-primary); transition: border-color .2s, transform .2s, box-shadow .2s; }
+.fcard:hover { border-color: var(--color-border-brand); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(50, 36, 41, .3); }
 .fcard__icon { width: 64px; height: 64px; border-radius: 12px; background: var(--color-bg-brand); color: var(--color-text-inverse); display: grid; place-items: center; }
 .fcard__icon svg { width: 36px; height: 36px; display: block; }
 .fcard h3 { margin: 8px 0 0; font: var(--weight-medium) 22px/1.3 var(--font-primary); }
