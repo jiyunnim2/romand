@@ -75,9 +75,9 @@ const C = {
   sidenav(items = ['나의 주문', '나의 혜택', '나의 포인트', '최근 본 상품'], sel = '나의 주문', state = '') {
     return `<nav class="rd-sidenav">${items.map(t => `<button class="${t === sel ? 'is-selected' : ''}${state && t !== sel ? ' is-' + state : ''}" data-part="1">${t}</button>`).join('')}</nav>`;
   },
-  card({ wish = false, name = '[TOP 2] 롬앤 더 쥬시 래스팅 틴트', dc = '24%', v = '9,900원' } = {}) {
-    return `<div class="rd-card${wish ? ' is-wish' : ''}"><div class="rd-card__thumb"><img class="rd-card__img" src="${IMG.product}" alt="" data-part="1"><button class="rd-card__wish" aria-label="찜" data-part="2">${I('heart', 24, wish ? 'fill' : 'open')}</button></div>
-      <div class="rd-card__info"><span class="rd-card__name" data-part="3">${name}</span><span data-part="4">${C.price({ dc, v })}</span></div></div>`;
+  card({ wish = false, lock = false, name = '[TOP 2] 롬앤 더 쥬시 래스팅 틴트', dc = '24%', v = '9,900원' } = {}) {
+    return `<div class="rd-card${wish ? ' is-wish' : ''}"><div class="rd-card__thumb"><img class="rd-card__img" src="${IMG.product}" alt="" data-part="1" data-mk="l"><button class="rd-card__wish${lock ? ' is-locked' : ''}" aria-label="찜" data-part="2" data-mk="b">${I('heart', 24, wish ? 'fill' : 'open')}</button></div>
+      <div class="rd-card__info"><span class="rd-card__name" data-part="3" data-mk="t">${name}</span><span data-part="4">${C.price({ dc, v })}</span></div></div>`;
   },
   tile() { return `<div class="rd-tile" data-part="1"><img src="${IMG.tile}" alt=""><span class="rd-tile__scrim" data-part="2"></span><span data-part="3" style="position:absolute;right:20px;bottom:20px">${C.link({ tone: 'light', label: '제품 보러가기' })}</span></div>`; },
   thead() { return `<div class="rd-thead"><div class="rd-thead__cols"><span>상품명</span><span>색상</span><span>수량</span><span>가격</span></div><div class="rd-divider"></div></div>`; },

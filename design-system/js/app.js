@@ -92,6 +92,16 @@ function drawMarkers(root) {
   [...fig.querySelectorAll('[data-part]')].forEach(el => {
     const n = el.getAttribute('data-part'); if (seen.has(n)) return; seen.add(n);
     const b = el.getBoundingClientRect(); if (!b.width && !b.height) return;
+    const side = el.dataset.mk || ''; const L = 16;
+    if (side) {
+      const mk = document.createElement('span'); mk.className = 'mk'; mk.textContent = n;
+      const ln = document.createElement('span'); ln.className = 'mk-line';
+      const cx = b.left - fb.left + b.width / 2, cy = b.top - fb.top + b.height / 2;
+      if (side === 't') { const top = b.top - fb.top; ln.style.cssText = `left:${cx}px;top:${top - L}px;height:${L}px`; mk.style.cssText = `left:${cx - 10}px;top:${top - L - 20}px`; }
+      else if (side === 'b') { const bot = b.bottom - fb.top; ln.style.cssText = `left:${cx}px;top:${bot}px;height:${L}px`; mk.style.cssText = `left:${cx - 10}px;top:${bot + L}px`; }
+      else if (side === 'l') { const lx = b.left - fb.left; ln.style.cssText = `left:${lx - L}px;top:${cy}px;width:${L}px;height:0.75px`; mk.style.cssText = `left:${lx - L - 20}px;top:${cy - 10}px`; }
+      fig.append(ln, mk); return;
+    }
     const above = Number(n) % 2 === 1; const cx = b.left - fb.left + b.width / 2;
     const mk = document.createElement('span'); mk.className = 'mk'; mk.textContent = n; mk.style.left = `${cx - 10}px`;
     const ln = document.createElement('span'); ln.className = 'mk-line'; ln.style.left = `${cx}px`;
@@ -266,7 +276,7 @@ document.addEventListener('click', e => {
   const pg = t.closest('.rd-page'); if (pg && pg.parentNode.classList.contains('rd-pages')) { pg.parentNode.querySelectorAll('.rd-page').forEach(x => x.classList.toggle('is-current', x === pg)); return; }
   const sn = t.closest('.rd-sidenav button'); if (sn && sn.parentNode.children.length > 1) { sn.parentNode.querySelectorAll('button').forEach(x => x.classList.toggle('is-selected', x === sn)); return; }
   const st = t.closest('.rd-stepper button'); if (st && !st.disabled) { const w = st.parentNode, n = w.querySelector('.rd-stepper__n'); const v = Math.max(1, +n.textContent + +st.dataset.step); n.textContent = v; w.querySelector('[data-step="-1"]').disabled = v <= 1; return; }
-  const wish = t.closest('.rd-card__wish'); if (wish) { const card = wish.closest('.rd-card'); const on = card.classList.toggle('is-wish'); wish.innerHTML = I('heart', 24, on ? 'fill' : 'open'); return; }
+  const wish = t.closest('.rd-card__wish'); if (wish && wish.classList.contains('is-locked')) return; if (wish) { const card = wish.closest('.rd-card'); const on = card.classList.toggle('is-wish'); wish.innerHTML = I('heart', 24, on ? 'fill' : 'open'); return; }
   const rl = t.closest('.rd-radio'); if (rl) { const inp = rl.querySelector('input'); if (!inp.disabled && document.querySelectorAll(`input[type=radio][name="${inp.name}"]`).length === 1) { e.preventDefault(); inp.checked = !inp.checked; } return; }
   const acc = t.closest('.rd-acc__head'); if (acc) { acc.parentNode.classList.toggle('is-open'); return; }
 });

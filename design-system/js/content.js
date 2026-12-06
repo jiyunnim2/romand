@@ -85,7 +85,7 @@ const COMPONENTS = [
     do: ['왼쪽 세로로 쌓기'], dont: ['메뉴에 아이콘 섞지 않기'] },
   { id: 'card', name: 'Card', intro: ['상품 하나를 사진 · 이름 · 가격으로 보여줍니다.', '사진을 크게 두고 정보는 가운데 정렬합니다.'],
     parts: ['Thumbnail (3:4)', 'Wishlist (heart 24)', 'Name', 'Price'], anatomy: () => C.card({}), try: '하트를 눌러 찜해 보세요.',
-    states: [['Wishlist Off', '', () => C.card({})], ['Wishlist On', 'heart Fill · icon/brand', () => C.card({ wish: true })]],
+    states: [['Wishlist Off', '', () => C.card({})], ['Wishlist On', 'heart Fill · icon/brand', () => C.card({ wish: true, lock: true })]],
     spec: [['Card', '폭 410', '—'], ['Thumbnail', '310 × 413 (3:4) · 위 67 / 좌우 50', '이미지'], ['Wishlist', 'heart 24 · 오른쪽 위 20 안쪽', 'icon/default · On icon/brand'], ['Name', '16 Regular', 'body/lg · text/secondary'], ['간격', '사진→정보 32 · 이름→가격 8', 'space/32 · space/8']],
     do: ['상품 사진은 같은 비율(3:4)로'], dont: ['카드에 테두리나 그림자 넣지 않기 (평면)'] },
   { id: 'item-tile', name: 'Item Tile', intro: ['상품 목록 사이에 큰 사진 배너를 넣습니다.', '사진 아래 그라데이션 위에 링크를 둡니다.'],

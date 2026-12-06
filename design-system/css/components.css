@@ -161,6 +161,7 @@
 .rd-card__img { position: absolute; left: 50px; top: 67px; width: 310px; height: 413px; object-fit: cover; }
 .rd-card__wish { all: unset; cursor: pointer; position: absolute; right: 20px; top: 30px; }
 .rd-card__wish .ic { color: var(--color-icon-default); }
+.rd-card__wish.is-locked { cursor: default; }
 .rd-card.is-wish .rd-card__wish .ic { color: var(--color-icon-brand); }
 .rd-card__info { display: flex; flex-direction: column; align-items: center; gap: var(--space-8); }
 .rd-card__name { font: var(--weight-regular) 16px/1.4 var(--font-primary); color: var(--color-text-secondary); }
