@@ -57,7 +57,7 @@
 .rd-select.is-open .rd-select__btn .ic, .rd-select.is-open-static .rd-select__btn .ic { transform: rotate(180deg); }
 .rd-select.is-open-static .rd-select__btn { box-shadow: inset 0 0 0 0.75px var(--color-border-strong); color: var(--color-text-primary); }
 .rd-select__list { position: absolute; z-index: 5; left: 0; right: 0; top: calc(100% + 4px); margin: 0; padding: var(--space-4) 0; list-style: none; background: var(--color-bg-default);
-  border-radius: var(--radius-md); box-shadow: inset 0 0 0 0.75px var(--color-border-strong); display: none; }
+  border-radius: var(--radius-md); border: 0.75px solid var(--color-border-strong); box-sizing: border-box; display: none; }
 .rd-select.is-open .rd-select__list { display: block; }
 .rd-select__list li { padding: var(--space-8) var(--space-12); font: var(--weight-regular) 14px/1.4 var(--font-primary); color: var(--color-text-primary); cursor: pointer; }
 .rd-select__list li:hover { background: var(--color-bg-muted); }
