@@ -18,7 +18,7 @@ const IMG = { product: 'assets/images/product.jpg', tile: 'assets/images/tile.jp
 const C = {
   button({ style = 'brand', size = 'm', label = '버튼', state = '' } = {}) {
     const cls = state === 'hover' ? ' is-hover' : '';
-    return `<button class="rd-btn rd-btn--${size} rd-btn--${style}${cls}" data-part="1" ${state === 'disabled' ? 'disabled' : ''}><span data-part="2">${label}</span></button>`;
+    return `<button class="rd-btn rd-btn--${size} rd-btn--${style}${cls}" data-part="1" data-mk="tl" ${state === 'disabled' ? 'disabled' : ''}><span data-part="2">${label}</span></button>`;
   },
   field({ state = 'placeholder', value = '', ph = '아이디', msg = '아이디를 입력해 주세요.' } = {}) {
     const v = state === 'filled' || state === 'typing' || state === 'error' ? (value || '아이디') : '';
