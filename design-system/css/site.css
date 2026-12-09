@@ -63,7 +63,7 @@ button { font-family: inherit; }
 .tiles--ov { gap: 32px 30px; margin-top: 40px; }
 .tiles--ov .tile__art { aspect-ratio: 360 / 213; border-radius: 8px; }
 .tiles--ov .tile__art img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.tiles--ov .tile__name { margin: 16px 4px 0; font: var(--weight-medium) 22px/1.2 var(--font-primary); color: var(--color-text-secondary); }
+.tiles--ov .tile__name { margin: 16px 4px 0; font: var(--weight-medium) 20px/1.2 var(--font-primary); color: var(--color-text-secondary); }
 .tiles--ov .tile__en { margin: 4px 4px 0; font: var(--weight-regular) 15px/1.2 var(--font-primary); color: #888; }
 .fcard { display: flex; flex-direction: column; gap: 16px; padding: 24px 24px 28px; border: 0.75px solid var(--color-border-subtle); border-radius: 12px; text-decoration: none; color: var(--color-text-primary); transition: border-color .2s, transform .2s, box-shadow .2s; }
 .fcard:hover { border-color: var(--color-border-brand); transform: translateY(-2px); box-shadow: inset 0 0 0 1px var(--color-border-brand), 0 8px 20px rgba(50, 36, 41, .3); }
