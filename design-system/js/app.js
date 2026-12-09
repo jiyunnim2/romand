@@ -141,16 +141,7 @@ const FDESC = {
   graphics: "로고 '&'의 곡선에서 가져온 롬앤 시그니처 괄호입니다.",
   'design-token': 'Figma 변수 81개를 그대로 옮긴 CSS 변수입니다.'
 };
-const SV = (d, extra = '') => `<svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ${extra}>${d}</svg>`;
-const FICON = {
-  color: SV('<circle cx="13" cy="14" r="7"/><circle cx="23" cy="14" r="7"/><circle cx="18" cy="23" r="7" fill="currentColor" fill-opacity=".35"/>'),
-  typography: `<span style="font:700 26px/1 var(--font-accent);letter-spacing:-.02em">Aa</span>`,
-  'spacing-radius': SV('<rect x="5" y="9" width="10" height="18" rx="2"/><rect x="21" y="9" width="10" height="18" rx="2"/><path d="M15 18h6M17 16l-2 2 2 2M19 16l2 2-2 2"/>'),
-  breakpoint: SV('<rect x="4" y="7" width="22" height="15" rx="2"/><path d="M11 27h8M15 22v5"/><rect x="25" y="13" width="8" height="15" rx="1.5" fill="var(--color-bg-brand)"/>'),
-  iconography: sz(I('heart', 24), 34),
-  graphics: `<span style="display:flex;gap:10px;align-items:center">${sz(B('m', 'l'), 34)}${sz(B('m', 'r'), 34)}</span>`,
-  'design-token': SV('<path d="M13 7c-3 0-4 1-4 4v3c0 2-1 3-3 4 2 1 3 2 3 4v3c0 3 1 4 4 4M23 7c3 0 4 1 4 4v3c0 2 1 3 3 4-2 1-3 2-3 4v3c0 3-1 4-4 4"/><circle cx="18" cy="18" r="1.6" fill="currentColor"/>')
-};
+const FICON = Object.fromEntries(['color', 'typography', 'spacing-radius', 'breakpoint', 'iconography', 'graphics', 'design-token'].map(k => [k, `<img src="assets/foundations/${k}.svg" alt="">`]));
 const bar = (w, c = '') => `<i class="il-bar ${c}" style="width:${w}px"></i>`;
 const ILL = {
   button: () => `<div class="il-col" style="width:200px"><div class="il-panel" style="background:var(--color-bg-brand);height:40px;display:grid;place-items:center">${bar(64, 'w')}</div><div class="il-panel" style="height:40px;display:grid;place-items:center;box-shadow:inset 0 0 0 .75px var(--d)">${bar(64)}</div></div>`,
