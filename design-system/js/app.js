@@ -41,11 +41,11 @@ const PAGES = {
       + sec('Line', '선은 두 가지만 씁니다', table(['종류', '값', '쓰는 곳'], [['라인 0.75', '0.75px stroke', '테두리 · 구분선 · 세로 구분'], ['사각형 1', '1px 면', '긴 구분선 · 리뷰 세로 바']]));
   },
   breakpoint() {
-    const cols = n => `<div class="bp__row">${'<span></span>'.repeat(n)}</div>`;
+    const cols = (margin, col, gut, n = 12) => { const W = 1920; let h = ''; for (let i = 0; i < n; i++) h += `<span style="left:${(margin + i * (col + gut)) / W * 100}%;width:${col / W * 100}%"></span>`; return `<div class="bp__frame"><i class="bp__m" style="width:${margin / W * 100}%"></i><i class="bp__m bp__m--r" style="width:${margin / W * 100}%"></i>${h}</div><div class="bp__scale"><span style="left:0">0</span><span style="left:${margin / W * 100}%">${margin}</span><span style="left:${(W - margin) / W * 100}%;transform:translateX(-100%)">${W - margin}</span><span style="right:0">1920</span></div>`; };
     return head('Foundations', 'Breakpoint', '1920 데스크톱 화면을 기준으로 디자인했습니다. 콘텐츠 폭은 메인(1760)과 커머스(1420) 두 가지입니다.')
       + sec('Breakpoints', '', table(['기기', '범위', '디자인 폭', '좌우 여백'], [['Desktop', '1280px 이상', '1920', '80 (커머스 250)'], ['Tablet', '600 – 1279px', '600', '40'], ['Phone', '0 – 599px', '390', '20']]))
       + sec('Container', '', table(['이름', '폭', '쓰는 곳', '코드'], [['container/wide', '1760', '메인 · 쇼핑 · 상세', copy('var(--container-wide)')], ['container/commerce', '1420', '장바구니 · 주문서 · 마이페이지', copy('var(--container-commerce)')], ['container/form', '440', '로그인 폼', copy('var(--container-form)')]]))
-      + sec('Grid', '12칸 그리드', `<div class="bp"><div><p class="sub">Wide · 12 col · gutter 40 · margin 80</p>${cols(12)}</div><div><p class="sub">Commerce · 12 col · column 100 · gutter 20</p>${cols(12)}</div></div>`);
+      + sec('Grid', '1920 데스크톱 기준 · 실제 비율', `<div class="bp"><div><p class="sub">Wide · 12 col · column 110 · gutter 40 · margin 80</p>${cols(80, 110, 40)}</div><div><p class="sub">Commerce · 12 col · column 100 · gutter 20 · margin 250</p>${cols(250, 100, 20)}</div><div><p class="sub">Form · 로그인 · 가운데 440 · margin 740</p>${cols(740, 440, 0, 1)}</div></div>`);
   },
   iconography() {
     const ctrl = `<div class="controls"><div class="seg" data-seg="style">${[['open', 'Line Open'], ['closed', 'Line Closed'], ['fill', 'Fill'], ['duo', 'Duotone']].map(([v, l], i) => `<button data-v="${v}" class="${i === 0 ? 'is-on' : ''}">${l}</button>`).join('')}</div><div class="seg" data-seg="size">${[24, 20, 16].map((v, i) => `<button data-v="${v}" class="${i === 0 ? 'is-on' : ''}">${v}</button>`).join('')}</div></div>`;
